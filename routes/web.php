@@ -4,6 +4,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StockMovementController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,6 +31,15 @@ Route::middleware(['auth', 'role:administrador,vendedor'])->group(function () {
 // Productos: solo el administrador crea, edita y elimina
 Route::middleware(['auth', 'role:administrador'])->group(function () {
     Route::resource('products', ProductController::class)->except(['index', 'show']);
+});
+// Movimientos de stock: el administrador y el vendedor pueden consultar el historial
+Route::middleware(['auth', 'role:administrador,vendedor'])->group(function () {
+    Route::resource('stock-movements', StockMovementController::class)->only('index');
+});
+
+// Movimientos de stock: solo el administrador los registra
+Route::middleware(['auth', 'role:administrador'])->group(function () {
+    Route::resource('stock-movements', StockMovementController::class)->only(['create', 'store']);
 });
 
 require __DIR__.'/auth.php';

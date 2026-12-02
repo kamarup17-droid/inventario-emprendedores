@@ -25,13 +25,17 @@ class ProductController extends Controller
             ->when($request->filled('category'), function ($query) use ($request) {
                 $query->where('category_id', $request->integer('category'));
             })
+            ->when($request->boolean('low'), function ($query) {
+                $query->lowStock()->where('active', true);
+            })
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();
 
         $categories = Category::orderBy('name')->get();
+        $lowStockCount = Product::lowStock()->where('active', true)->count();
 
-        return view('products.index', compact('products', 'categories'));
+        return view('products.index', compact('products', 'categories', 'lowStockCount'));
     }
 
     public function create()
