@@ -26,4 +26,10 @@ class StockMovement extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+        // Cantidad con signo: las salidas restan, las entradas suman y los ajustes ya traen su signo
+    public function getSignedQuantityAttribute(): int
+    {
+        return $this->type === 'salida' ? -$this->quantity : $this->quantity;
+    }
 }

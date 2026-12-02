@@ -17,9 +17,27 @@
     <div class="py-12">
         <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
             <x-flash-messages />
+            
+            @if ($lowStockCount > 0)
+                <div class="mb-4 flex items-center justify-between rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                    <span>
+                        <strong>{{ $lowStockCount }}</strong>
+                        {{ $lowStockCount === 1 ? 'producto tiene' : 'productos tienen' }} el stock bajo o agotado.
+                    </span>
+
+                    @if (request()->boolean('low'))
+                        <a href="{{ route('products.index') }}" class="font-semibold underline">Ver todos</a>
+                    @else
+                        <a href="{{ route('products.index', ['low' => 1]) }}" class="font-semibold underline">Ver solo stock bajo</a>
+                    @endif
+                </div>
+            @endif
 
             <form method="GET" action="{{ route('products.index') }}"
                   class="mb-4 grid grid-cols-1 gap-3 rounded-lg bg-white p-4 shadow-sm sm:grid-cols-4">
+                  @if (request()->boolean('low'))
+                    <input type="hidden" name="low" value="1">
+                @endif
                 <input type="text" name="search" value="{{ request('search') }}"
                        placeholder="Buscar por nombre o SKU..."
                        class="rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:col-span-2">
@@ -102,6 +120,8 @@
 
                                 @if ($isAdmin)
                                     <td class="px-6 py-4 text-right text-sm">
+                                        <a href="{{ route('stock-movements.create', ['product' => $product->id]) }}"
+                                           class="mr-3 text-gray-600 hover:text-gray-900">Movimiento</a>
                                         <a href="{{ route('products.edit', $product) }}"
                                            class="text-indigo-600 hover:text-indigo-900">Editar</a>
 

@@ -18,6 +18,15 @@
 
                     <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')">
                         Productos
+                        @if ($lowStockCount > 0)
+                        <span class="ms-2 inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
+                            {{ $lowStockCount }}
+                        </span>
+                        @endif
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('stock-movements.index')" :active="request()->routeIs('stock-movements.*')">
+                        Movimientos
                     </x-nav-link>
                     
                     @if (auth()->user()->isAdmin())
