@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StockMovementController;
+use App\Http\Controllers\SaleController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -40,6 +41,11 @@ Route::middleware(['auth', 'role:administrador,vendedor'])->group(function () {
 // Movimientos de stock: solo el administrador los registra
 Route::middleware(['auth', 'role:administrador'])->group(function () {
     Route::resource('stock-movements', StockMovementController::class)->only(['create', 'store']);
+});
+// Ventas: el administrador y el vendedor pueden registrar y consultar ventas
+Route::middleware(['auth', 'role:administrador,vendedor'])->group(function () {
+    Route::resource('sales', SaleController::class)->only(['index', 'create', 'store', 'show']);
+    Route::get('sales/{sale}/receipt', [SaleController::class, 'receipt'])->name('sales.receipt');
 });
 
 require __DIR__.'/auth.php';

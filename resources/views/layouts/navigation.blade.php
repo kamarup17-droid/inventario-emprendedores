@@ -29,6 +29,10 @@
                         Movimientos
                     </x-nav-link>
                     
+                    <x-nav-link :href="route('sales.index')" :active="request()->routeIs('sales.*')">
+                        Ventas
+                    </x-nav-link>
+                    
                     @if (auth()->user()->isAdmin())
                     <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
                         Categorías
