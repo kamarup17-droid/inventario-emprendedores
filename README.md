@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Inventario Emprendedores
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web para la **gestión de inventario y control de stock** dirigida a pequeños emprendimientos. Permite administrar productos, registrar entradas y salidas de inventario, realizar ventas con descuento automático del stock y emitir recibos en PDF, con alertas de existencias bajas y un panel de indicadores.
 
-## About Laravel
+Proyecto académico de la asignatura Desarrollo de Software, construido con Laravel bajo la arquitectura MVC.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Funcionalidades
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Autenticación con roles: **Administrador** y **Vendedor**
+- Gestión de **categorías** y **productos** con fotografía, precios y stock mínimo
+- **Movimientos de inventario** (entradas, salidas y ajustes) con historial completo
+- **Alertas de stock bajo** en el menú, en el listado de productos y en el panel
+- **Ventas** con varios productos, total en vivo, número de factura consecutivo y descuento automático del inventario
+- **Recibo en PDF** de cada venta
+- **Dashboard** con ingresos del día, valor del inventario, productos más vendidos y actividad reciente
+- Gestión de **usuarios** (solo administrador)
+- Operaciones críticas dentro de **transacciones** para mantener el stock y el historial consistentes
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tecnologías
 
-## Learning Laravel
+- PHP 8.3+ y Laravel 13 (MVC, Eloquent ORM, Form Requests)
+- MySQL
+- Blade, Tailwind CSS y Alpine.js (Laravel Breeze)
+- barryvdh/laravel-dompdf para los recibos
+- Git y GitHub (flujo con ramas y Pull Requests)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Roles y permisos
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Módulo | Administrador | Vendedor |
+|---|---|---|
+| Dashboard | Completo | Solo sus ventas |
+| Productos | Crear, editar y eliminar | Solo consulta |
+| Categorías | Crear, editar y eliminar | Sin acceso |
+| Movimientos de stock | Registrar y consultar | Solo consulta |
+| Ventas y recibos | Todas | Solo las suyas |
+| Usuarios | Gestionar | Sin acceso |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Instalación
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Requisitos: PHP 8.3+, Composer, Node.js y MySQL.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/kamarup17-droid/inventario-emprendedores.git
+cd inventario-emprendedores
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Crea una base de datos llamada `inventario` en MySQL, revisa los datos de conexión en el archivo `.env` y ejecuta:
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+La aplicación queda disponible en `http://localhost:8000`.
 
-## Code of Conduct
+## Credenciales de demostración
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | admin@inventario.test | Admin2026* |
+| Vendedor | vendedor@inventario.test | Vendedor2026* |
 
-## Security Vulnerabilities
+Solo para demostración. En un entorno real deben cambiarse.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Modelo de base de datos
 
-## License
+![Modelo entidad-relación](docs/modelo-er.png)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Capturas
+
+### Dashboard
+![Dashboard](docs/dashboard.png)
+
+### Productos
+![Productos](docs/productos.png)
+
+### Movimientos de inventario
+![Movimientos](docs/movimientos.png)
+
+### Ventas
+![Ventas](docs/ventas.png)
+
+### Recibo en PDF
+![Recibo](docs/recibo.png)
+
+## Pruebas
+
+```bash
+php artisan test
+```
+
+## Autora
+
+Karina Marulanda Penagos
