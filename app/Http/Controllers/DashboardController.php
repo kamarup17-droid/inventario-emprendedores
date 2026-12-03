@@ -40,12 +40,20 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+            // 5. Últimas 5 ventas recientes
+        $recentSales = Sale::with('user')
+            ->when(!$user->isAdmin(), fn ($q) => $q->where('user_id', $user->id))
+            ->latest()
+            ->take(5)
+            ->get();
+
         return view('dashboard', compact(
             'todaySalesCount',
             'todaySalesTotal',
             'inventoryValue',
             'lowStockProducts',
-            'topProducts'
+            'topProducts',
+            'recentSales'
         ));
     }
 }
