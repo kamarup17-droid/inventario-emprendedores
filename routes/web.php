@@ -7,10 +7,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => redirect ()->route('dashboard'));
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
@@ -23,6 +22,7 @@ Route::middleware('auth')->group(function () {
 });
 Route::middleware(['auth', 'role:administrador'])->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
+    Route::resource('users', UserController::class)->except('show');
 });
 
 // Productos: el administrador y el vendedor pueden consultar la lista
