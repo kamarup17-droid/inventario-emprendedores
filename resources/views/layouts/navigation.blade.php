@@ -107,6 +107,11 @@
                     {{ __('Profile') }}
                 </x-responsive-nav-link>
                 @if (auth()->user()->isAdmin())
+
+                <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                    Usuarios
+                </x-nav-link>
+                
                 <x-responsive-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')">
                     Categorías
                 </x-responsive-nav-link>
